@@ -1,6 +1,5 @@
 {% set name = "lockfilesemaphore" %}
 {% set version = "3.0.2" %}
-{% set python_min = "3.10" %}
 
 package:
   name: {{ name }}
@@ -12,12 +11,12 @@ source:
 
 build:
   noarch: python
-  number: 1
+  number: 2
   script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
     - setuptools
   run:
@@ -29,7 +28,7 @@ test:
   commands:
     - pip check
   requires:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
 
 about:
