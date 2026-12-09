@@ -1,5 +1,5 @@
 {% set name = "lockfilesemaphore" %}
-{% set version = "3.0.2" %}
+{% set version = "3.1.0" %}
 
 package:
   name: {{ name }}
@@ -7,11 +7,11 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 81900a030129bc4ec1bf73859497c998c6ab08e15600219e18dc43bb91ba6fb6
+  sha256: fb07ee16ea617ec29794412f5de8c26b2ba479cb5cb5ac168886fed197aa66c0
 
 build:
   noarch: python
-  number: 2
+  number: 0
   script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
