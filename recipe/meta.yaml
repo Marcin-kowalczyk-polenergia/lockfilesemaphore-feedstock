@@ -18,16 +18,20 @@ requirements:
   host:
     - python {{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=77.0.3
   run:
     - python >={{ python_min }}
 
 test:
+  source_files:
+    - tests/*.py
   imports:
     - LockFileSemaphore
   commands:
     - pip check
+    - python -m pytest -q tests
   requires:
+    - pytest
     - python {{ python_min }}.*
     - pip
 
